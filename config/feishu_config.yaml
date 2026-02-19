@@ -1,0 +1,24 @@
+feishu:
+  enabled: true
+  
+  # 方式1：使用Webhook（推荐，简单）
+  # 直接在此配置或使用 tokens.py
+  webhook_url: ""  # 或在 tokens.py 中配置 FEISHU_WEBHOOK_URL
+  
+  # 方式2：使用App ID/Secret（高级功能）
+  app_id: ""       # 或在 tokens.py 中配置 FEISHU_APP_ID
+  app_secret: ""   # 或在 tokens.py 中配置 FEISHU_APP_SECRET
+  
+  message:
+    type: "interactive"
+    template: "blue"
+  
+  push_settings:
+    morning_report: true    # 早报推送
+    evening_report: true    # 晚报推送
+    signal_alert: true      # 交易信号推送
+    risk_warning: true      # 风险预警推送
+    
+  rate_limit:
+    max_per_minute: 20
+    max_per_hour: 100

@@ -1,0 +1,35 @@
+name: 每日选股推送
+
+on:
+  schedule:
+    - cron: '0 8 * * *'  # 每天北京时间16:00
+  workflow_dispatch:  # 支持手动触发
+
+jobs:
+  stock-picker:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name:  Checkout代码
+        uses: actions/checkout@v4
+        
+      - name: 设置Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          
+      - name: 安装依赖
+        run: |
+          pip install akshare pandas pyyaml requests
+          
+      - name: 执行选股分析
+        env:
+          FEISHU_WEBHOOK: ${{ secrets.FEISHU_WEBHOOK }}
+        run: |
+          python run_daily.py --mode push
+          
+      - name: 上传报告
+        uses: actions/upload-artifact@v4
+        with:
+          name: stock-report
+          path: cache/*.json

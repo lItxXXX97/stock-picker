@@ -1,0 +1,57 @@
+{
+    "stock_pool": {
+        "name": "核心股票池",
+        "description": "趋势跟随策略核心股票池，优先选择流动性好、趋势性强的股票",
+        "groups": {
+            "新能源": {
+                "description": "新能源产业链龙头，趋势性强",
+                "stocks": [
+                    {"symbol": "SZSE.300750", "name": "宁德时代", "weight": 1.0},
+                    {"symbol": "SZSE.300014", "name": "亿纬锂能", "weight": 0.9},
+                    {"symbol": "SZSE.300274", "name": "阳光电源", "weight": 0.9},
+                    {"symbol": "SZSE.300763", "name": "锦浪科技", "weight": 0.8},
+                    {"symbol": "SZSE.300751", "name": "迈为股份", "weight": 0.8},
+                    {"symbol": "SZSE.300438", "name": "鹏辉能源", "weight": 0.7},
+                    {"symbol": "SZSE.300073", "name": "当升科技", "weight": 0.7},
+                    {"symbol": "SZSE.300037", "name": "新宙邦", "weight": 0.7}
+                ]
+            },
+            "科技": {
+                "description": "科技龙头，波动大趋势明显",
+                "stocks": [
+                    {"symbol": "SZSE.300124", "name": "汇川技术", "weight": 1.0},
+                    {"symbol": "SZSE.300033", "name": "同花顺", "weight": 0.9},
+                    {"symbol": "SZSE.300059", "name": "东方财富", "weight": 0.9},
+                    {"symbol": "SZSE.300036", "name": "超图软件", "weight": 0.7},
+                    {"symbol": "SZSE.300170", "name": "汉得信息", "weight": 0.6},
+                    {"symbol": "SZSE.300377", "name": "赢时胜", "weight": 0.6}
+                ]
+            },
+            "医药": {
+                "description": "医药生物，长期趋势稳定",
+                "stocks": [
+                    {"symbol": "SZSE.300015", "name": "爱尔眼科", "weight": 1.0},
+                    {"symbol": "SZSE.300347", "name": "泰格医药", "weight": 0.9},
+                    {"symbol": "SZSE.300760", "name": "迈瑞医疗", "weight": 0.9},
+                    {"symbol": "SZSE.300122", "name": "智飞生物", "weight": 0.8},
+                    {"symbol": "SZSE.300142", "name": "沃森生物", "weight": 0.7},
+                    {"symbol": "SZSE.300003", "name": "乐普医疗", "weight": 0.7}
+                ]
+            },
+            "消费": {
+                "description": "消费升级，趋势稳健",
+                "stocks": [
+                    {"symbol": "SZSE.300957", "name": "贝泰妮", "weight": 0.8},
+                    {"symbol": "SZSE.300956", "name": "英力股份", "weight": 0.7},
+                    {"symbol": "SZSE.300146", "name": "汤臣倍健", "weight": 0.7}
+                ]
+            }
+        }
+    },
+    "watch_pool": {
+        "name": "关注股票池",
+        "description": "从全市场筛选出的趋势候选股",
+        "max_size": 50,
+        "min_score": 60
+    }
+}

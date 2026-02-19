@@ -1,0 +1,32 @@
+system:
+  name: "趋势跟随选股系统"
+  version: "1.0.0"
+  
+  data:
+    source: "gm"  # 掘金数据源
+    cache_dir: "./cache"
+    cache_expire_hours: 4
+  
+  supertrend:
+    atr_period: 14
+    multiplier: 3.0
+  
+  trend_score:
+    max_score: 100
+    weights:
+      trend_direction: 30      # 趋势方向得分
+      trend_strength: 25       # 趋势强度得分
+      volume_confirm: 20       # 成交量确认得分
+      price_position: 15       # 价格位置得分
+      momentum: 10             # 动量得分
+  
+  signal:
+    buy_threshold: 70          # 买入信号阈值
+    sell_threshold: 40         # 卖出信号阈值
+    volume_ratio_min: 1.2      # 最小成交量比
+    max_price_deviation: 0.08  # 最大价格偏离
+  
+  schedule:
+    morning_report: "09:00"    # 早报时间
+    evening_report: "17:30"    # 晚报时间
+    intraday_check: 30         # 盘中检查间隔(分钟)
